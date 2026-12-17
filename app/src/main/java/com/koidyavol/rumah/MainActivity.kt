@@ -267,7 +267,7 @@ private class RumahGameView(context: Context) : View(context) {
         text("Rp $money", 17f, 73f, 9f, 0xFFFFE9A8.toInt())
         text("PENGHUNI", 116f, 62f, 6f, 0xFFB9D5B9.toInt(), true)
         text("$occupied/$total", 116f, 73f, 9f, Color.WHITE, true)
-        text("SEWA/HARI", 220f, 62f, 6f, 6, 0xFFB9D5B9.toInt())
+        text("SEWA/HARI", 220f, 62f, 6f, 0xFFB9D5B9.toInt(), true)
         text("Rp $income", 220f, 73f, 8f, 0xFFFFE9A8.toInt(), true)
     }
 
