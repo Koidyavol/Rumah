@@ -1,24 +1,19 @@
-# Rumah Kita
+# Rumah Kita — Godot Edition
 
-Game simulasi membangun perumahan 2D pixel-art untuk Android, dibuat dengan Kotlin Native dan Canvas.
+Game simulasi membangun dan menyewakan perumahan 2D untuk Android, dibuat dengan **Godot 4.4.1** dan GDScript.
 
-## Fitur versi awal
-- Peta lingkungan 2D pixel-art.
-- Enam petak lahan untuk dibangun.
-- Membangun rumah dengan biaya Rp3.500.
-- NPC penyewa dengan nama, pekerjaan, dan batas kemampuan sewa.
-- NPC bergerak di lingkungan setelah menempati rumah.
-- Atur harga sewa per rumah.
-- Terima pemasukan sewa ketika berganti hari.
-- Keluarkan penyewa dan cari penghuni baru.
-- Simpan progres otomatis di perangkat.
+## Fitur prototipe
+- Visual lingkungan memakai aset yang tersimpan di `app/src/main/assets/sprites/environment/`.
+- Enam petak lahan yang dapat dipilih.
+- Bangun rumah dengan biaya Rp3.500.
+- Tambahkan atau keluarkan penyewa NPC.
+- Pemasukan sewa dan pergantian hari.
+- Penyimpanan progres otomatis di perangkat.
+- Kontrol sentuh Android.
 
 ## Build APK
-Workflow GitHub Actions berjalan saat ada push ke `main` atau dapat dijalankan manual melalui tab **Actions**. APK debug akan tersedia sebagai artifact bernama `rumah-debug-apk`.
+GitHub Actions mengekspor APK Godot saat ada push ke `main` atau melalui **Actions → Godot Android APK → Run workflow**.
 
-Build lokal membutuhkan JDK 17, Android SDK 35, dan Gradle 8.9:
-```bash
-gradle assembleDebug
-```
+Artifact: `rumah-godot-debug-apk`.
 
-APK output: `app/build/outputs/apk/debug/app-debug.apk`
+Project dibuka menggunakan Godot 4.4.1. Scene utama: `scenes/main.tscn`.
