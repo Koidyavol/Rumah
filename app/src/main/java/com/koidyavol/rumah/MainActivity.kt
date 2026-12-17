@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -58,6 +59,15 @@ private class RumahGameView(context: Context) : View(context) {
         private const val H = 480
         private const val BUILD_COST = 3500
         private const val SAVE_KEY = "rumah_save_v1"
+    }
+
+    private val environmentBitmap: Bitmap? = try {
+        context.assets.open("sprites/environment/Gemini_Generated_Image_2e88ab6ffcb0cd84.png").use { input ->
+            val options = BitmapFactory.Options().apply { inSampleSize = 2 }
+            BitmapFactory.decodeStream(input, null, options)
+        }
+    } catch (_: Exception) {
+        null
     }
 
     private val bitmap = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888)
@@ -122,7 +132,17 @@ private class RumahGameView(context: Context) : View(context) {
 
     private fun drawWorld() {
         scene.drawColor(Color.rgb(96, 157, 86))
-        // Rumput bertekstur sederhana.
+        if (environmentBitmap != null) {
+            // Gunakan ilustrasi lingkungan yang disediakan di assets sebagai dasar peta.
+            scene.drawBitmap(
+                environmentBitmap,
+                null,
+                RectF(8f, 88f, 232f, 369f),
+                upscalePaint
+            )
+        } else {
+            // Fallback jika file ilustrasi belum dapat dibaca.
+            // Rumput bertekstur sederhana.
         for (y in 88 until 370 step 12) {
             for (x in 7 until 233 step 13) {
                 color(if ((x + y) % 3 == 0) 0xFF68A65A.toInt() else 0xFF5F9C54.toInt())
@@ -160,6 +180,7 @@ private class RumahGameView(context: Context) : View(context) {
         drawTree(66, 302)
         drawTree(147, 302)
         drawTree(224, 302)
+        }
 
         plots.forEach { plot ->
             if (plot.built) drawHouse(plot) else drawEmptyLot(plot)
