@@ -55,7 +55,7 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 116, 720, 770), Color("#63834d"))
 		for y in range(116, 886, 48):
 			for x in range(0, 720, 48):
-				draw_rect(Rect2(x, y, 46, 46), Color("#6c8e54") if ((x + y) / 48) as int % 2 == 0 else Color("#66864e"))
+				draw_rect(Rect2(x, y, 46, 46), Color("#6c8e54") if int((x + y) / 48) % 2 == 0 else Color("#66864e"))
 
 	# Plot markers and house status are drawn above the uploaded environment art.
 	for i in range(houses.size()):
